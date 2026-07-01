@@ -1,0 +1,11 @@
+{
+  "defaultModel": "gemma4:26b-mlx",
+  "defaultProvider": "ollama",
+  "defaultThinkingLevel": "off",
+  "packages": [
+    ".."
+  ],
+  "extensions": [
+    ".."
+  ]
+}

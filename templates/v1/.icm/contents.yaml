@@ -1,0 +1,7 @@
+contents:
+  - path: AGENTS.md
+    description: How to traverse this ICM repository via pi tools.
+  - path: .gitignore
+    description: Source control ignore file.
+  - path: README.md
+    description: Project overview and quick start.

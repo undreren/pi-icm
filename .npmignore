@@ -1,0 +1,7 @@
+test/
+.github/
+.pi/
+scripts/
+jest.config.ts
+tsconfig.json
+coverage/
