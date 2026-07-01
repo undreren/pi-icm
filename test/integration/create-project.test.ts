@@ -18,4 +18,22 @@ describe("createProject", () => {
     expect(result.ok).toBe(true);
     fs.rmSync(tmp, { recursive: true, force: true });
   });
+
+  it("merges into a non-empty folder without overwriting existing files", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pi-icm-create-"));
+    fs.writeFileSync(path.join(tmp, "README.md"), "# Existing\n", "utf8");
+    fs.mkdirSync(path.join(tmp, "src"), { recursive: true });
+
+    const root = createProject({
+      targetPath: tmp,
+      name: "Merged Project",
+      purpose: "Initialized inside existing folder.",
+    });
+
+    expect(fs.readFileSync(path.join(root, "README.md"), "utf8")).toBe("# Existing\n");
+    expect(fs.existsSync(path.join(root, "AGENTS.md"))).toBe(true);
+    expect(fs.existsSync(path.join(root, "src"))).toBe(true);
+    expect(validateIcmProject(root).ok).toBe(true);
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
 });

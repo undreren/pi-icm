@@ -11,21 +11,26 @@ export function registerCreateTools(pi: ExtensionAPI): void {
   registerIcmTool(pi, {
     name: "icm_create_project",
     label: "ICM: Create project",
-    description: "Scaffold a new ICM repository from the bundled v1 template.",
+    description:
+      "Scaffold ICM in the active project folder (or optional path). Merges template files; skips paths that already exist.",
     parameters: Type.Object({
-      targetPath: Type.String({ description: "Directory to create the project in" }),
       name: Type.String({ description: "Project name (root charter H1)" }),
       purpose: Type.String({ description: "Brief purpose for root charter" }),
+      targetPath: Type.Optional(
+        Type.String({
+          description: "Directory to initialize (default: pi session cwd)",
+        }),
+      ),
     }),
     needsRoot: false,
     skipRoot: true,
-    async execute(_root, params) {
+    async execute(_root, params, ctx) {
       const root = createProject({
-        targetPath: params.targetPath as string,
+        targetPath: (params.targetPath as string | undefined) ?? ctx.cwd,
         name: params.name as string,
         purpose: params.purpose as string,
       });
-      return toolOk(`Created ICM project at ${root}`, { root });
+      return toolOk(`Initialized ICM project at ${root}`, { root });
     },
   });
 

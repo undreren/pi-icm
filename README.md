@@ -84,9 +84,9 @@ Built-in pi tools (`read`, `write`, `bash`, …) stay enabled. Guidelines prefer
 
 Ask pi (with this extension loaded):
 
-> Create a new ICM project at `~/Projects/my-bot` named "My Bot" for tracking home-lab notes.
+> Create a new ICM project here named "My Bot" for tracking home-lab notes.
 
-The agent should call `icm_create_project`.
+The agent should call `icm_create_project` (defaults to the active pi session folder).
 
 ## Development
 

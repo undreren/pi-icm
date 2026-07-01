@@ -14,30 +14,29 @@ function templateDir(): string {
   return path.join(packageRoot(), "templates", "v1");
 }
 
-function copyRecursive(src: string, dest: string): void {
+/** Copy template tree into target, skipping paths that already exist. */
+function copyRecursiveSkipExisting(src: string, dest: string): void {
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
     if (entry.isDirectory()) {
-      copyRecursive(srcPath, destPath);
-    } else {
+      copyRecursiveSkipExisting(srcPath, destPath);
+    } else if (!fs.existsSync(destPath)) {
       fs.copyFileSync(srcPath, destPath);
     }
   }
 }
 
 export interface CreateProjectParams {
-  targetPath: string;
+  /** Defaults to process.cwd() when omitted. */
+  targetPath?: string;
   name: string;
   purpose: string;
 }
 
 export function createProject(params: CreateProjectParams): string {
-  const target = path.resolve(params.targetPath);
-  if (fs.existsSync(target) && fs.readdirSync(target).length > 0) {
-    throw new IcmError("ALREADY_EXISTS", `Target directory is not empty: ${target}`);
-  }
+  const target = path.resolve(params.targetPath ?? process.cwd());
 
   const template = templateDir();
   if (!fs.existsSync(template)) {
@@ -45,7 +44,7 @@ export function createProject(params: CreateProjectParams): string {
   }
 
   fs.mkdirSync(target, { recursive: true });
-  copyRecursive(template, target);
+  copyRecursiveSkipExisting(template, target);
 
   writeCharter(target, ".", { title: params.name, body: params.purpose });
   renderAllContexts(target);
